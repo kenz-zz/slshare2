@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post — slshare.xyz</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+</head>
+<body>
+  <div class="top-screen-shadow"></div>
+
+  <div class="navbar-wrapper">
+    <nav class="navbar" id="mainNavbar">
+      <a href="index.html" class="brand">slshare<span class="xyz-blue">.xyz</span></a>
+      <div class="nav-actions">
+        <button type="button" class="circle-btn" id="openSearchBtn" title="Search"><i data-lucide="search" size="17"></i></button>
+        <button type="button" class="circle-btn" id="openNotifBtn" title="Notifications"><i data-lucide="bell" size="17"></i></button>
+        <button type="button" class="circle-btn" id="openBurgerBtn" title="Menu"><i data-lucide="menu" size="17"></i></button>
+      </div>
+      <div class="search-overlay">
+        <button type="button" class="circle-btn" id="closeSearchBtn" title="Close"><i data-lucide="arrow-left" size="16"></i></button>
+        <input type="text" id="searchInput" placeholder="Search home..." />
+      </div>
+    </nav>
+  </div>
+
+  <div class="burger-dropdown" id="burgerDropdown">
+    <a href="profile.html" class="burger-profile-card">
+      <img id="menuAvatarImg" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-Default-Png/150/150/AvatarHeadshot/Png/noFilter" alt="Profile" />
+      <div>
+        <div id="menuDisplayName" style="font-weight:700; font-size:0.86rem;">Guest Builder</div>
+        <div id="menuHandleText" style="font-size:0.72rem; color:var(--text-secondary);">@guest_builder</div>
+      </div>
+    </a>
+    <a href="index.html" class="burger-action"><span class="burger-action-left"><i data-lucide="home" size="16"></i> Home</span></a>
+    <a href="upload.html" class="burger-action"><span class="burger-action-left"><i data-lucide="upload" size="16"></i> Upload</span></a>
+    <button type="button" class="burger-action" id="menuThemeBtn">
+      <span class="burger-action-left"><i data-lucide="sun-moon" size="16"></i> Theme</span>
+      <span id="menuThemeState" style="font-size:0.72rem; color:var(--text-secondary);">Dark</span>
+    </button>
+  </div>
+
+  <div class="notif-modal" id="notifModal">
+    <div class="notif-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <h2 style="font-size:1.1rem;">Notifications</h2>
+        <button type="button" class="circle-btn" id="closeNotifBtn"><i data-lucide="x" size="17"></i></button>
+      </div>
+      <div class="glass-subcard" style="margin-bottom:0; text-align:center; padding:22px 14px;">
+        <div style="font-weight:700; font-size:0.88rem;">No notifications</div>
+        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">Notifications unavailable.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-modal" id="lightboxModal">
+    <button type="button" class="circle-btn lightbox-close-btn" id="closeLightboxBtn" title="Close">
+      <i data-lucide="x" size="18"></i>
+    </button>
+    <img id="lightboxPreviewImg" src="" alt="Preview" />
+  </div>
+
+  <main class="container">
+    <div class="glass-panel" id="postDetailView"></div>
+  </main>
+
+  <button type="button" class="fab-comment-corner" id="openCommentSheetBtn" title="Comments" aria-label="Comments">
+    <i data-lucide="message-square" size="22"></i>
+  </button>
+
+  <div class="comment-sheet-backdrop" id="commentSheetBackdrop">
+    <div class="comment-bottom-sheet" id="commentBottomSheet">
+      <div class="comment-top-chrome" id="commentTopChrome">
+        <div class="sheet-drag-zone" id="commentDragZone">
+          <div class="sheet-drag-bar"></div>
+        </div>
+        <div class="sheet-header">
+          <strong id="commentSheetTitle" style="font-size:0.94rem;">0 Comments</strong>
+          <button type="button" class="circle-btn" id="closeCommentSheetBtn" style="width:32px; height:32px;">
+            <i data-lucide="x" size="15"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="sheet-body-scroll" id="commentSheetList"></div>
+
+      <div class="sheet-footer-input">
+        <div id="replyingIndicator" style="display:none; align-items:center; justify-content:space-between; font-size:0.75rem; color:var(--accent); margin-bottom:6px;">
+          <span id="replyingTargetText">Replying...</span>
+          <button type="button" id="cancelReplyBtn" style="background:none; border:none; color:inherit; cursor:pointer; font-weight:700;">Cancel</button>
+        </div>
+        <form id="sheetCommentForm" style="display:flex; gap:8px;">
+          <input type="text" id="sheetCommentInput" class="glass-input" placeholder="Add comment..." required />
+          <button type="submit" class="btn-primary-glass"><i data-lucide="send" size="15"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — slshare.xyz</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+</head>
+<body>
+  <div class="top-screen-shadow"></div>
+
+  <div class="navbar-wrapper">
+    <nav class="navbar" id="mainNavbar">
+      <a href="index.html" class="brand">slshare<span class="xyz-blue">.xyz</span></a>
+      <div class="nav-actions">
+        <button type="button" class="circle-btn" id="openSearchBtn" title="Search"><i data-lucide="search" size="17"></i></button>
+        <button type="button" class="circle-btn" id="openNotifBtn" title="Notifications"><i data-lucide="bell" size="17"></i></button>
+        <button type="button" class="circle-btn" id="openBurgerBtn" title="Menu"><i data-lucide="menu" size="17"></i></button>
+      </div>
+      <div class="search-overlay">
+        <button type="button" class="circle-btn" id="closeSearchBtn" title="Close"><i data-lucide="arrow-left" size="16"></i></button>
+        <input type="text" id="searchInput" placeholder="Search home..." />
+      </div>
+    </nav>
+  </div>
+
+  <div class="burger-dropdown" id="burgerDropdown">
+    <a href="profile.html" class="burger-profile-card">
+      <img id="menuAvatarImg" src="https://tr.rbxcdn.com/30DAY-AvatarHeadshot-Default-Png/150/150/AvatarHeadshot/Png/noFilter" alt="Profile" />
+      <div>
+        <div id="menuDisplayName" style="font-weight:700; font-size:0.86rem;">Guest Builder</div>
+        <div id="menuHandleText" style="font-size:0.72rem; color:var(--text-secondary);">@guest_builder</div>
+      </div>
+    </a>
+    <a href="index.html" class="burger-action"><span class="burger-action-left"><i data-lucide="home" size="16"></i> Home</span></a>
+    <a href="upload.html" class="burger-action"><span class="burger-action-left"><i data-lucide="upload" size="16"></i> Upload</span></a>
+    <button type="button" class="burger-action" id="menuThemeBtn">
+      <span class="burger-action-left"><i data-lucide="sun-moon" size="16"></i> Theme</span>
+      <span id="menuThemeState" style="font-size:0.72rem; color:var(--text-secondary);">Dark</span>
+    </button>
+  </div>
+
+  <div class="notif-modal" id="notifModal">
+    <div class="notif-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <h2 style="font-size:1.1rem;">Notifications</h2>
+        <button type="button" class="circle-btn" id="closeNotifBtn"><i data-lucide="x" size="17"></i></button>
+      </div>
+      <div class="glass-subcard" style="margin-bottom:0; text-align:center; padding:22px 14px;">
+        <div style="font-weight:700; font-size:0.88rem;">No notifications</div>
+        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;">Notifications unavailable.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="edit-sheet-backdrop" id="editProfileBackdrop">
+    <div class="edit-bottom-sheet" id="editBottomSheet">
+      <div class="comment-top-chrome" id="editDragZone">
+        <div class="sheet-drag-zone">
+          <div class="sheet-drag-bar"></div>
+        </div>
+        <div class="sheet-header">
+          <strong style="font-size:0.94rem;">Edit Profile</strong>
+          <button type="button" class="circle-btn" id="closeEditSheetBtn" style="width:32px; height:32px;">
+            <i data-lucide="x" size="15"></i>
+          </button>
+        </div>
+      </div>
+
+      <form id="editProfileForm" style="padding-top:12px;">
+        <div class="edit-pick-banner" id="pickBannerArea" title="Choose banner">
+          <img id="editBannerPreview" src="" alt="Banner" />
+          <div class="profile-banner-fade"></div>
+        </div>
+        <input type="file" id="editBannerFile" accept="image/*" hidden />
+
+        <div class="edit-pick-avatar" id="pickAvatarArea" title="Choose avatar">
+          <img id="editAvatarPreview" src="" alt="Avatar" />
+        </div>
+        <input type="file" id="editAvatarFile" accept="image/*" hidden />
+
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="editNameInput">Name</label>
+          <input type="text" id="editNameInput" class="glass-input" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="editHandleInput">Username</label>
+          <input type="text" id="editHandleInput" class="glass-input" required />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label" for="editBioInput">Bio</label>
+          <textarea id="editBioInput" class="glass-input" style="min-height:68px;"></textarea>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label class="field-label" for="editLinkBioInput">Link</label>
+          <input type="url" id="editLinkBioInput" class="glass-input" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn-primary-glass" style="width:100%;">Save</button>
+      </form>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="glass-panel" id="profileSkeleton">
+      <div class="skeleton-box" style="height:160px; width:100%; margin-bottom:14px;"></div>
+      <div class="skeleton-box" style="height:22px; width:42%; margin-bottom:8px;"></div>
+      <div class="skeleton-box" style="height:48px; width:100%;"></div>
+    </div>
+
+    <div id="profileMainContent" style="display:none;">
+      <div class="glass-panel" style="margin-bottom:16px;">
+        <div class="profile-banner-bleed">
+          <img id="profBannerImg" src="" alt="Banner" />
+          <div class="profile-banner-fade"></div>
+        </div>
+
+        <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <img id="profAvatarImg" src="" alt="Avatar" class="profile-avatar-lg" />
+          <button type="button" class="btn-secondary-glass" id="openEditProfileBtn">
+            <i data-lucide="edit-3" size="14"></i> Edit
+          </button>
+        </div>
+
+        <h1 id="profDisplayName" style="font-size:1.28rem; margin-top:10px;">Guest Builder</h1>
+        <div id="profHandle" style="font-size:0.82rem; color:var(--text-secondary);">@guest_builder</div>
+        <p id="profBio" style="font-size:0.86rem; line-height:1.5; margin-top:8px;"></p>
+        <div id="profLinkWrap" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="tiktok-tabs">
+        <button type="button" class="tiktok-tab-btn active" data-tab="posts">
+          <i data-lucide="grid" size="15"></i> Posts
+        </button>
+        <button type="button" class="tiktok-tab-btn" data-tab="favorites">
+          <i data-lucide="bookmark" size="15"></i> Favorites
+        </button>
+        <button type="button" class="tiktok-tab-btn" data-tab="liked">
+          <i data-lucide="heart" size="15"></i> Likes
+        </button>
+      </div>
+
+      <div class="post-grid" id="profileTabGrid" style="max-width:780px; margin:0 auto;"></div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
